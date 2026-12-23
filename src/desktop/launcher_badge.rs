@@ -4,7 +4,7 @@ use gtk::glib;
 
 use crate::config::APP_ID;
 
-const SIGNAL_PATH: &str = "/io/github/balthier82/Wazzup/Launcher";
+const SIGNAL_PATH: &str = "/io/github/meserico/Wazzup/Launcher";
 const SIGNAL_INTERFACE: &str = "com.canonical.Unity.LauncherEntry";
 
 pub struct LauncherBadge {

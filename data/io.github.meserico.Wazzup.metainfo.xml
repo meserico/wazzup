@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.github.balthier82.Wazzup</id>
+  <id>io.github.meserico.Wazzup</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
   <name>Wazzup</name>
@@ -20,12 +20,12 @@
     </ul>
     <p>Wazzup is not affiliated with WhatsApp or Meta.</p>
   </description>
-  <launchable type="desktop-id">io.github.balthier82.Wazzup.desktop</launchable>
-  <developer id="io.github.balthier82">
-    <name>balthier82</name>
+  <launchable type="desktop-id">io.github.meserico.Wazzup.desktop</launchable>
+  <developer id="io.github.meserico">
+    <name>meserico</name>
   </developer>
-  <url type="homepage">https://github.com/balthier82/wazzup</url>
-  <url type="bugtracker">https://github.com/balthier82/wazzup/issues</url>
+  <url type="homepage">https://github.com/meserico/wazzup</url>
+  <url type="bugtracker">https://github.com/meserico/wazzup/issues</url>
   <content_rating type="oars-1.1">
     <content_attribute id="social-chat">intense</content_attribute>
     <content_attribute id="social-audio">intense</content_attribute>

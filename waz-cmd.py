@@ -11,7 +11,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-APP_ID = "io.github.balthier82.Wazzup"
+APP_ID = "io.github.meserico.Wazzup"
 CARGO_MANIFEST = ROOT / "Cargo.toml"
 METAINFO = ROOT / "data" / f"{APP_ID}.metainfo.xml"
 DESKTOP_FILE = ROOT / "data" / f"{APP_ID}.desktop"
@@ -381,7 +381,7 @@ def command_appimage(arguments):
             appimagetool,
             "--no-appstream",
             "--runtime-file", runtime,
-            "--updateinformation", f"gh-releases-zsync|balthier82|wazzup|latest|Wazzup-*-{architecture}.AppImage.zsync",
+            "--updateinformation", f"gh-releases-zsync|meserico|wazzup|latest|Wazzup-*-{architecture}.AppImage.zsync",
             app_dir,
             artifact,
         ],
