@@ -21,6 +21,17 @@
   html { scroll-behavior: smooth; }
   body { margin: 0; font: 17px/1.6 system-ui, "Cantarell", "Inter", sans-serif; color: var(--ink); background: var(--paper); overflow-x: hidden; }
   a { color: inherit; }
+  /* Playful backdrop: drifting color blobs, a doodle pattern and floating emoji */
+  .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%236b3fa8' stroke-opacity='.13' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M18 22h34a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H32l-10 8v-8h-4a8 8 0 0 1-8-8V30a8 8 0 0 1 8-8z'/%3E%3Ccircle cx='118' cy='40' r='9'/%3E%3Cpath d='M100 110l8 8 16-18M30 118q10-12 20 0t20 0M128 140l6-6m0 6l-6-6'/%3E%3C/svg%3E"); }
+  .blob { position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; filter: blur(70px); opacity: .45; animation: drift 18s ease-in-out infinite alternate; }
+  .blob.a { background: var(--blue); top: -18vmax; left: -12vmax; }
+  .blob.b { background: var(--pink); top: 30vh; right: -20vmax; animation-delay: -6s; }
+  .blob.c { background: var(--yellow); bottom: -22vmax; left: 20vw; animation-delay: -12s; opacity: .35; }
+  .fl { position: absolute; font-size: 2rem; opacity: .55; animation: float 14s linear infinite; }
+  @keyframes drift { to { transform: translate(8vmax, 6vmax) scale(1.15); } }
+  @keyframes float { from { transform: translateY(110vh) rotate(0); } to { transform: translateY(-20vh) rotate(360deg); } }
+  @media (prefers-color-scheme: dark) { .blob { opacity: .28; } }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
   nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
@@ -88,6 +99,14 @@
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true">
+  <div class="blob a"></div><div class="blob b"></div><div class="blob c"></div>
+  <span class="fl" style="left:6%;animation-delay:-2s">💬</span>
+  <span class="fl" style="left:22%;animation-delay:-9s;animation-duration:18s">😂</span>
+  <span class="fl" style="left:48%;animation-delay:-5s;animation-duration:20s">🎉</span>
+  <span class="fl" style="left:70%;animation-delay:-12s">❤️</span>
+  <span class="fl" style="left:88%;animation-delay:-1s;animation-duration:16s">👍</span>
+</div>
 <div class="wrap">
   <nav>
     <a class="brand" href="#"><img src="icon.svg" alt="">Wazzup</a>
