@@ -16,7 +16,7 @@ Wazzup is an independent project and is not affiliated with WhatsApp or Meta.
 
 ## Install
 
-Download the AppImage for your architecture (`x86_64` or `aarch64`) from the [releases page](https://github.com/balthier82/wazzup/releases), make it executable and run it:
+Download the AppImage for your architecture (`x86_64` or `aarch64`) from the [releases page](https://github.com/meserico/wazzup/releases), make it executable and run it:
 
 ```sh
 chmod +x Wazzup-*-x86_64.AppImage

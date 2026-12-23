@@ -24,8 +24,8 @@
   <developer id="io.github.balthier82">
     <name>balthier82</name>
   </developer>
-  <url type="homepage">https://github.com/balthier82/wazzup</url>
-  <url type="bugtracker">https://github.com/balthier82/wazzup/issues</url>
+  <url type="homepage">https://github.com/meserico/wazzup</url>
+  <url type="bugtracker">https://github.com/meserico/wazzup/issues</url>
   <content_rating type="oars-1.1">
     <content_attribute id="social-chat">intense</content_attribute>
     <content_attribute id="social-audio">intense</content_attribute>

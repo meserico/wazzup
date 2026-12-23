@@ -381,7 +381,7 @@ def command_appimage(arguments):
             appimagetool,
             "--no-appstream",
             "--runtime-file", runtime,
-            "--updateinformation", f"gh-releases-zsync|balthier82|wazzup|latest|Wazzup-*-{architecture}.AppImage.zsync",
+            "--updateinformation", f"gh-releases-zsync|meserico|wazzup|latest|Wazzup-*-{architecture}.AppImage.zsync",
             app_dir,
             artifact,
         ],

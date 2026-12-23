@@ -4,7 +4,7 @@ use gtk::glib;
 use crate::diagnostics::{Scrubber, environment, recent_log};
 use crate::i18n::t;
 
-const NEW_ISSUE: &str = "https://github.com/balthier82/wazzup/issues/new";
+const NEW_ISSUE: &str = "https://github.com/meserico/wazzup/issues/new";
 const LARGEST_LINK_BODY: usize = 6000;
 
 pub fn present(parent: &impl IsA<gtk::Widget>) {
