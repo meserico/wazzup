@@ -361,6 +361,10 @@ def command_appimage(arguments):
         ],
         packaging,
     )
+    # Tools that integrate AppImages (Portablr, Gear Lever...) often read only a raster .DirIcon.
+    dir_icon = app_dir / ".DirIcon"
+    dir_icon.unlink(missing_ok=True)
+    shutil.copyfile(ROOT / "data/icons/hicolor/256x256/apps" / f"{APP_ID}.png", dir_icon)
     hook = app_dir / "apprun-hooks" / "linuxdeploy-plugin-gtk.sh"
     if hook.is_file():
         kept = [
