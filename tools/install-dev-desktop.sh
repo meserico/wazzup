@@ -4,7 +4,7 @@ set -euo pipefail
 project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 binary="${project_root}/tools/launch-dev.sh"
 target_dir="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
-entry="io.github.balthier82.Wazzup.desktop"
+entry="io.github.meserico.Wazzup.desktop"
 
 mkdir -p "${target_dir}"
 sed "s|^Exec=wazzup|Exec=${binary}|" "${project_root}/data/${entry}" > "${target_dir}/${entry}"

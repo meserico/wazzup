@@ -10,6 +10,7 @@ mod engine;
 mod i18n;
 mod launch;
 mod lock;
+mod migration;
 mod navigation;
 mod preferences;
 mod preferences_dialog;
@@ -37,6 +38,7 @@ fn main() -> ExitCode {
         return ExitCode::from(code);
     }
 
+    migration::move_former_data();
     start_logging();
 
     let application = application::WazzupApplication::new();

@@ -135,8 +135,12 @@ impl ProxyPassword {
 }
 
 fn attributes() -> [(&'static str, String); 3] {
+    attributes_for(APP_ID)
+}
+
+fn attributes_for(application: &str) -> [(&'static str, String); 3] {
     [
-        ("application", APP_ID.to_owned()),
+        ("application", application.to_owned()),
         ("profile", Profile::from_environment().engine_folder()),
         ("purpose", "proxy".to_owned()),
     ]
@@ -152,11 +156,22 @@ async fn read_secret() -> oo7::Result<Option<String>> {
     let keyring = oo7::Keyring::new().await?;
     let attributes = attributes();
     let items = keyring.search_items(&as_pairs(&attributes)).await?;
+    if let Some(item) = items.first() {
+        let secret = item.secret().await?;
+        return Ok(String::from_utf8(secret.as_bytes().to_vec()).ok());
+    }
+    // Saved under the former application ID: keep it under the current one from now on.
+    let former = attributes_for(crate::migration::FORMER_ID);
+    let items = keyring.search_items(&as_pairs(&former)).await?;
     let Some(item) = items.first() else {
         return Ok(None);
     };
-    let secret = item.secret().await?;
-    Ok(String::from_utf8(secret.as_bytes().to_vec()).ok())
+    let secret = String::from_utf8(item.secret().await?.as_bytes().to_vec()).ok();
+    if let Some(password) = &secret {
+        write_secret(password).await?;
+        keyring.delete(&as_pairs(&former)).await?;
+    }
+    Ok(secret)
 }
 
 async fn write_secret(secret: &str) -> oo7::Result<()> {

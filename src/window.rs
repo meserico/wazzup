@@ -206,7 +206,7 @@ impl MainWindow {
             .application_name(APP_NAME)
             .application_icon(crate::config::APP_ID)
             .version(env!("CARGO_PKG_VERSION"))
-            .developer_name("balthier82")
+            .developer_name("meserico")
             .website("https://github.com/meserico/wazzup")
             .issue_url("https://github.com/meserico/wazzup/issues")
             .comments(t("WhatsApp on your GNOME desktop"))

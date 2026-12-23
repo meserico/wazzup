@@ -1,4 +1,4 @@
-pub const APP_ID: &str = "io.github.balthier82.Wazzup";
+pub const APP_ID: &str = "io.github.meserico.Wazzup";
 pub const APP_NAME: &str = "Wazzup";
 pub const HOME_URL: &str = "https://web.whatsapp.com/";
 pub const HOME_HOST: &str = "web.whatsapp.com";
@@ -68,7 +68,7 @@ mod tests {
     #[test]
     fn derives_identifiers() {
         let work = Profile::named(Some("work-2"));
-        assert_eq!(work.application_id(), "io.github.balthier82.Wazzup.work_2");
+        assert_eq!(work.application_id(), "io.github.meserico.Wazzup.work_2");
         assert_eq!(work.engine_folder(), "engine-work-2");
         assert_eq!(Profile::named(None).engine_folder(), "engine");
     }
